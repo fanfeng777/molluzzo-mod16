@@ -1,0 +1,466 @@
+% Self-contained article. Compile twice with pdfLaTeX or with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Han Yifan and ChatGPT (AI system)},
+  pdftitle={Balanced Steinhaus triangles modulo 16},
+  pdfsubject={Molluzzo's problem for the cyclic group of order 16}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill
+  \(\square\)\par\smallskip}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\pref}{\operatorname{pref}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Balanced Steinhaus triangles modulo 16}
+\author{Han Yifan and ChatGPT (AI system)}
+\date{}
+\begin{document}
+\makeatletter
+\begin{center}
+  {\LARGE\bfseries \@title\par}
+  \ifx\@author\@empty\else\medskip{\large\@author\par}\fi
+\end{center}
+\makeatother
+\begin{abstract}
+A Steinhaus triangle is obtained by repeatedly adding adjacent entries of a
+word. We prove that a balanced triangle over \(\ZZ/16\ZZ\) exists at every
+positive side length congruent to \(0\) or \(-1\) modulo \(32\). These are
+exactly the lengths allowed by divisibility. Six explicit words with a
+repeated middle block suffice. For two of the six progressions the right
+end of the word moves with the side length. We use three coordinates to
+keep both ends fixed in the counting argument. A finite test then reduces
+each progression to two triangles and a periodic square. For a single balanced
+progression we show that the least common period is \(96\) whenever
+the two delays share an upper bound of at least four.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Steinhaus triangles, Molluzzo's problem,
+periodic sequences, cyclic groups.}
+\par\smallskip
+\noindent{\small\textcopyright\ 2026 Han Yifan.
+\href{https://github.com/the-shop/mitnc/blob/5230ebdd3ca877695d18482a0c079fd1074df595/LICENSE}{MIT + NO CLAUDE License (MITNC-1.0)}.
+This notice leaves arXiv's distribution rights unchanged.}
+
+\section{The problem and the construction}
+For a word \(x=(x_0,\ldots,x_{n-1})\) over \(\ZZ/m\ZZ\), set \(A_{0,j}=x_j\) for \(0\le j<n\) and
+\[
+A_{i+1,j}=A_{i,j}+A_{i,j+1}
+      \quad (i,j\ge 0,\ i+j+1<n).
+\]
+The resulting triangle contains \(T_n=n(n+1)/2\) entries. It is
+\emph{balanced} if each residue occurs equally often. Molluzzo
+\cite{Molluzzo} asked when the necessary condition \(m\mid T_n\) suffices.
+Harborth \cite{Harborth} settled the binary case. We treat \(m=16\).
+
+\begin{theorem}\label{thm:main}
+For each integer \(n>0\), a balanced Steinhaus triangle of side \(n\)
+over \(\ZZ/16\ZZ\) exists if and only if \(n\equiv 0,-1\pmod{32}\).
+\end{theorem}
+
+Necessity follows from \(32\mid n(n+1)\), since exactly one factor is
+even. For sufficiency, each admissible \(n\) has a unique expression
+\[
+ n=r+96t,\qquad r\in\{31,32,63,64,95,96\},\qquad t\in\ZZ_{\ge0}.
+\]
+For each \(r\) we give three words \(U,B,V\), with \(|B|=96\). Write
+\(L=|U|\), \(R=|V|\), \(s=r-L-R\). Our top row is
+\begin{equation}\label{eq:word}
+ W_t=U\,\pref_{s+96t}(B^\infty)\,V,
+\end{equation}
+where \(\pref_b\) takes the first \(b\) letters. In particular, for
+\(r=63,64\) the extra copies of \(B\) are inserted before a nonempty
+suffix. All the letters needed to construct \(W_t\) appear in Section~\ref{sec:data}.
+
+Chappelon \cite[Theorem 1.4]{Ch25} gives all multiples of \(192\)
+for \(m=16\). A preprint of Lin \cite[Theorems 1 and 8]{Lin} gives
+existence at sufficiently large admissible lengths for every finite
+abelian group and a cyclic classification for \(\min(m,n)\le15\).
+The construction here covers the entire range for \(m=16\), starting
+with \(n=31\). Its verification is independent of those results.
+
+\newpage
+\section{Counting with two fixed ends}\label{sec:ends}
+Work for the moment over an arbitrary finite abelian group \(G\).
+Set \(n=r+pt\) and replace \(96\) in \eqref{eq:word} by \(p>0\). Take
+\(1\le r\le p\), and take \(|B|=p\), \(s=r-L-R\ge0\).
+Index all words from zero. Put \(Z(j)=B_{j\bmod p}\) for \(j\in\ZZ\).
+Define two one-sided sequences by
+\[
+ X(j)=\begin{cases}U_j&j<L,\\ Z(j-L)&j\ge L,\end{cases}
+ \qquad
+ Y(k)=\begin{cases}V_{R-1-k}&k<R,\\ Z(s-1-k+R)&k\ge R.\end{cases}
+\]
+Thus \(Y\) reads the suffix and the periodic middle from the right. Its phase is independent
+of \(t\) because \(Z\) is \(p\)-periodic.
+
+For a sequence \(F\), write \(DF(j)=F(j)+F(j+1)\). For \emph{all}
+\(i,j,k\ge0\) set
+\begin{equation}\label{eq:H}
+ H(i,j,k)=D^iX(j)+D^iY(k)-D^iZ(j-L).
+\end{equation}
+On the plane \(i+j+k=n-1\), the coordinate \(i\) is depth and \(j,k\)
+are the distances from the two ends of that row.
+
+\begin{lemma}\label{lem:cell}
+The restriction of \(H\) to \(i+j+k=r+pt-1\) is the triangle of \(W_t\).
+If \(j\ge L\) and \(k\ge R\) on this plane, its value is \(D^iZ(j-L)\).
+\end{lemma}
+\begin{proof}
+On the top row, \(k\ge R\) implies \(s-1-k+R\equiv j-L\pmod p\),
+so the last two terms in \eqref{eq:H} cancel. If \(k<R\), then
+\(j\ge L\) and the first and last terms cancel. This gives \(W_t\).
+Moreover, on the entire nonnegative octant,
+\[
+ H(i+1,j,k)=H(i,j+1,k)+H(i,j,k+1).
+\]
+This proves the first assertion. For the second, \(D^iX(j)=D^iZ(j-L)\)
+when \(j\ge L\). For \(k\ge R\), we prove \(D^iY(k)=D^iZ(j-L)\)
+on the plane by induction on \(i\). The top row follows from the
+congruence above. At positive depth the parent cells are
+\((i-1,j+1,k)\) and \((i-1,j,k+1)\). Their right distances are
+both at least \(R\), so by induction
+\[
+ D^iY(k)=D^{i-1}Z(j+1-L)+D^{i-1}Z(j-L)=D^iZ(j-L).
+\]
+\end{proof}
+
+\paragraph{A finite test for periodicity.}
+Choose \(h\ge0\). For each pair \((F,b)=(X,L),(Y,R),(Z,0)\), test
+\begin{equation}\label{eq:test}
+ D^{h+p}F(j)=D^hF(j)\qquad (0\le j<b+p).
+\end{equation}
+Every row \(D^iF\) is periodic from column \(b\) with period \(p\),
+by induction on \(i\). Thus \eqref{eq:test} implies equality at every
+column, including negative columns for \(Z\). Applying \(D\) repeatedly
+proves vertical periodicity from row \(h\). It follows that increasing
+any one coordinate of \(H\) by \(p\) leaves its value unchanged once
+that coordinate has reached its own threshold \(h,L,R\), respectively.
+
+\newpage
+\section{From two triangles to a whole progression}\label{sec:proof}
+Let \(C_a(t)\) be the number of occurrences of \(a\in G\) in the
+triangle of \(W_t\), and let
+\[
+ Q_a=\#\{(i,j):h\le i<h+p,\ 0\le j<p,\ D^i Z(j)=a\}.
+\]
+For \(R=0\) the identity below is the prefix criterion of Lin
+\cite[Appendix C, Lemma 16]{Lin} in this setting. For the periodic
+binary case see Chappelon \cite[Proposition 4.1]{Ch17}.
+
+\begin{lemma}\label{lem:count}
+Assume \eqref{eq:test} and \(r\ge h+L+R-1\). Then, for all \(t\ge0\),
+\begin{equation}\label{eq:difference}
+ C_a(t+2)-2C_a(t+1)+C_a(t)=Q_a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each coordinate with threshold \(b\), leave values below \(b\)
+unchanged and reduce every other value to its unique representative in
+\([b,b+p-1]\) modulo \(p\). Call the latter coordinates active.
+The value of \(H\) is constant on the triples with a given representative.
+
+Fix a representative with coordinate sum \(M\equiv r-1\pmod p\)
+and \(d\) active coordinates. Put \(S=h+L+R\). Since \(1\le r\le p\)
+and \(M\ge0\), we have \(M\ge r-1\). The sum of the three upper
+bounds for the coordinates gives
+\[
+ r-1\le M\le S-3+dp\le r-2+dp.
+\]
+Consequently \(d\ge1\) and \(e=(M-r+1)/p\) is an integer with
+\(0\le e\le d-1\). In particular this includes the boundary case
+\(r=S-1\).
+
+To lie in the triangle at \(t\), a triple must add nonnegative multiples
+of \(p\) to the \(d\) active coordinates, with multipliers summing to
+\(t-e\). Its representative therefore has multiplicity
+\[
+ \binom{t-e+d-1}{d-1}.
+\]
+This expression vanishes for \(0\le t<e\), since the upper index then
+lies between \(0\) and \(d-2\). Its second forward difference is zero
+for \(d=1,2\) and one for \(d=3\).
+
+In the last case \(i\in[h,h+p-1]\) and \(j\in[L,L+p-1]\)
+determine a unique \(k\in[R,R+p-1]\) by the congruence on \(M\).
+The representative itself lies on the plane at \(t=e\).
+Lemma~\ref{lem:cell} gives \(H(i,j,k)=D^i Z(j-L)\).
+Counting these representatives with value \(a\) gives exactly \(Q_a\).
+\end{proof}
+
+It follows at once that
+\begin{equation}\label{eq:formula}
+ C_a(t)=C_a(0)+t\big(C_a(1)-C_a(0)\big)+\binom{t}{2}Q_a .
+\end{equation}
+Thus equal frequencies in two triangles and in one square imply balance
+throughout the progression.
+
+\paragraph{Relation to the prefix criterion.}
+On \(k\ge R\) we have the triangle of \(X\) at side \(n-R\), to which
+the prefix criterion applies. For fixed \(k<R\) the part \(j\ge L\)
+reads \(D^iY(k)\) for \(0\le i<n-k-L\), with \(n-k-L\ge h\).
+Each step adds one full period. Finally, when \(j<L,\ k<R\),
+the depth \(n-1-j-k\) is at least \(h\), so these entries are constant
+along the progression. This also explains why the suffix contributes
+no second difference.
+
+\newpage
+\section{The six certificates}\label{sec:data}
+Return to \(G=\ZZ/16\ZZ\) and \(p=96\). Each record below begins with
+\(r,h,U,V\), with a dash for the empty word. Concatenate the next two
+lines to obtain \(B\). Each hexadecimal digit is one residue, in the
+order in which it is read. Leading zeros matter.
+\begin{center}
+\begin{minipage}{0.78\linewidth}
+\small
+\begin{verbatim}
+31 16 1a0c6986a8d09a26 -
+4f26a29cf4042102ec9852ee8f6aa2183cc4e946ec141226
+cfaeaa1c7c0ca18ae418dae60fe2aa98b4cc69cee4949a2e
+
+32 16 492a0a3aa925972e -
+84f4e7e75d2c42762d699ba6c0782fa3d9ec8672eda59fe6
+0cfc676f55acca7eade193264870af2bd16c0e7a6d2d9766
+
+63 32 de4c650e601c52a20ba2e298f804 0d2a
+e54aa05c9ae2cb66621c384c258628d05aaa0baa6210f88c
+ed4220dc1262cbeee21c3844a586a0505a2203226a18f084
+
+64 32 49aa4e72e9a153a28c7 84a76a16d53ea
+ca3af116402b22d251f6e4430afe75de84a76a965d3e2847
+423af11e482b22da51fe64c30a7efdde0427e296d5b620cf
+
+95 0 d07f -
+204851b85978ccaa5354bb726004d57095f48ceed71c7776
+a0c05938d1704c225bd4337ae08cddf01dfc0c66df9cff7e
+
+96 0 519f -
+9ce27c7466f81e02d67a0ad290aab8f026bc1a4212fec216
+9462f47ce67016825e728a5a982a30f8a63412c29af6429e
+\end{verbatim}
+\end{minipage}
+\end{center}
+\noindent
+For example the first top row has the 16 letters of \(U\) followed
+by the first 15 letters of \(B\). At \(r=63\) the 31 middle letters
+are followed by \texttt{0d2a} at \(t=0\), and the same suffix follows
+127 middle letters at \(t=1\).
+
+\begin{center}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{rrrrrcrrr}
+\hline
+\(r\)&\(L\)&\(R\)&\(h\)&\(s\)&Tests passed&\(Q_a\)&\(C_a(0)\)&\(C_a(1)\)\\
+\hline
+31&16&0&16&15&304/304&576&31&508\\
+32&16&0&16&16&304/304&576&33&516\\
+63&28&4&32&31&320/320&576&126&795\\
+64&19&13&32&32&320/320&576&130&805\\
+95&4&0&0&91&292/292&576&285&1146\\
+96&4&0&0&92&292/292&576&291&1158\\
+\hline
+\end{tabular}
+\end{center}
+\noindent
+The three rightmost columns give the value for \emph{each} residue
+\(a\). The tests in \eqref{eq:test} number \(3p+L+R\) per record.
+The next page gives the entire calculation.
+
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+The table gives \(s+1\ge h\) in every case, with equality at \(31\)
+and \(63\). Thus Lemma~\ref{lem:count} applies from \(t=0\).
+All three coefficients in \eqref{eq:formula} are independent of \(a\).
+It follows that each residue occurs \(T_{r+96t}/16\) times. The six
+progressions exhaust the admissible lengths, and necessity was shown
+in Section~1.\hfill\(\square\)
+
+\newpage
+\section{Reproducing the finite calculation}\label{sec:code}
+The following JavaScript uses only small integers. Let \texttt{records}
+be the preceding block of six records as a single multiline string,
+with one blank line between records. The code returns normally if all
+tests pass. For each \(F\) it starts with \(b+2p+h\) entries, leaving
+exactly \(b+p\) after \(h+p\) iterations. The triangle computation
+starts directly from \eqref{eq:word}.
+{\small
+\begin{verbatim}
+function test(r,h,u,v,w) {
+  const p=96, L=u.length, R=v.length, s=r-L-R;
+  const ok=b=>{ if (!b) throw Error("failed at "+r); };
+  ok(s>=0 && s+1>=h && w.length==p);
+  const d=c=>parseInt(c,16), Z=j=>d(w[(j%p+p)%p]);
+  const X=j=>j<L ? d(u[j]) : Z(j-L);
+  const Y=k=>k<R ? d(v[R-1-k]) : Z(s-1-k+R);
+  const row=(n,F)=>Array.from({length:n},(_,j)=>F(j));
+  const D=a=>row(a.length-1,j=>(a[j]+a[j+1])%16);
+  const zero=()=>Array(16).fill(0), q=zero();
+  for (const [F,b] of [[X,L],[Y,R],[Z,0]]) {
+    let a=row(b+2*p+h,F);
+    for (let i=0;i<h;i++) a=D(a);
+    const saved=a.slice(0,b+p);
+    for (let i=0;i<p;i++) {
+      if (F===Z) for (let j=0;j<p;j++) q[a[j]]++;
+      a=D(a);
+    }
+    ok(a.every((x,j)=>x===saved[j]));
+  }
+  ok(q.every(x=>x===576));
+  for (const n of [r,r+p]) {
+    let a=row(n,j=>j<n-R ? X(j) : d(v[j-n+R])), c=zero();
+    while (a.length) { for (const x of a) c[x]++; a=D(a); }
+    ok(c.every(x=>32*x===n*(n+1)));
+  }
+}
+for (const s of records.trim().split(/\s*\n\s*\n\s*/)) {
+  const [r,h,u,v,b,c]=s.split(/\s+/);
+  test(+r,+h,u,v==="-" ? "" : v,b+c);
+}
+\end{verbatim}
+}
+\subsection*{Relation to earlier words}
+For \(r=31,63\), reducing \(W_t\) modulo 4 gives the prefix of
+\(T_3\) in Chappelon--Eliahou \cite[Theorem 1]{CE}. For \(r=32,64\)
+the corresponding word is \(S_1\). These are the two starting
+patterns in \cite[Table S17]{Lin}. For the remaining records, put
+\(q=7+8t\). Reading the reductions modulo 2 backwards gives
+\[
+\begin{array}{ll}
+95: & \mathtt{(111000001110)}^q\,\mathtt{11100001101},\\
+96: & \mathtt{(010100010100)}^q\,\mathtt{010100011111}.
+\end{array}
+\]
+Both occur in Chappelon's thesis \cite[pp.~35--36]{Thesis}. These
+identities follow by comparing the fixed ends and one complete block of
+length 96, a multiple of both 24 and 12. Appending a fixed suffix to
+variable prefixes also occurs in Eliahou--Hachez \cite[Theorem 2.2]{EH}.
+
+\newpage
+\section{The least period and formal verification}
+The first four records were obtained by lifting from modulus 4 to 8
+and then to 16. The last two started at modulus 2. In a lift from
+\(m\) to \(2m\), each letter \(x\) has the two choices \(x,x+m\).
+The finite tests suffice to certify the final choices independently
+of the search. Strong balance modulo 8 would require balance after
+every possible truncation by a multiple of 16 letters. We require
+balance only at the designated lengths.
+For instance, the first 15 letters for \(r=31\), reduced modulo 8,
+give frequencies \((15,18,18,13,15,12,12,17)\). Thus the obstruction
+to infinitely many \emph{strongly} balanced lifts in \cite[Theorem 4]{CE}
+does not apply.
+
+\subsection*{The least period for one progression}
+Following \cite[Definition S2]{Lin}, let \(P_{16}(d)\) be the least
+\(p>0\) for which an infinite adjacent-sum array \(A\) is balanced on
+every initial triangle of side \(b+pt\) for some \(b\ge0\), and satisfies
+\[
+ A_{i+p,j}=A_{i,j}\quad(i\ge d),\qquad
+ A_{i,j+p}=A_{i,j}\quad(j\ge d)
+\]
+for all nonnegative values of the other index. The bound \(d\) is a
+nonnegative integer. Lin \cite[Corollary S1]{Lin} gives \(P_{16}(d)=192\)
+for \(0\le d\le3\).
+
+\begin{corollary}\label{cor:period}
+For every \(d\ge4\), one has \(P_{16}(d)=96\).
+\end{corollary}
+\begin{proof}
+The \(r=96\) record has \(R=h=0\) and \(L=4\). The array \(D^iX(j)\)
+therefore realizes period 96. For the converse we specialize two
+obstructions from \cite[Proposition S6 and Lemma S3]{Lin}.
+The residues of \(b,b+p,b+2p\) modulo 32 all belong to
+\(\{0,31\}\). If the first two differ, the third is \(1\) or \(30\),
+a contradiction. Hence \(32\mid p\).
+If \(p<96\), then \(p=32\) or \(64\). In either case repeated squaring
+modulo 2 gives
+\[
+ A_{i+p,j}\equiv A_{i,j}+A_{i,j+p}\pmod 2.
+\]
+For \(i,j\ge d\) this forces every entry to be even. At most \(2dn\)
+entries of a triangle of side \(n\) can then be odd, whereas balance
+requires \(n(n+1)/4\) odd entries for arbitrarily large \(n\).
+\end{proof}
+
+\subsection*{Formal verification}
+Lean 4.24.0 checks both directions of Theorem~\ref{thm:main} with
+a top row of type \texttt{Fin n} \(\to\) \texttt{Fin 16}. It also
+checks the least period for every delay bound, including the
+previously known value 192 for \(d\le3\). For that case the formal
+proof establishes \(64\mid p\) by summing the boundary differences in
+blocks of 32. The same parity argument excludes powers of two.
+For the upper bound it checks the period-192 word obtained from
+\cite[Table S15]{Lin} with \(q=0\) directly.
+
+\newpage
+Lean verifies \eqref{eq:difference} twice, by summing the representative
+multiplicities as in Section~\ref{sec:proof} and by applying two shifts
+and inclusion--exclusion to the triangular domain. It checks the exact
+frequency of every residue in the prescribed finite top-row construction
+and the reductions to earlier words for every \(t\).
+
+\paragraph{Finite arithmetic.}
+To verify the six records, encode a row of residues by
+\(x=\sum_j x_j\,2^{16j}\). Mask each 16-bit digit to its low four
+bits before adding \(x\) to \(\lfloor x/2^{16}\rfloor\). Each digit
+sum is at most 30, so no carry crosses a digit boundary. For a
+frequency test on a row of length \(m\), take the bitwise exclusive
+or of each masked digit with \(a\), then add 15 in each digit.
+Bit 4 is set exactly at the mismatches. Isolating these bits and
+dividing by 16 gives digits in \(\{0,1\}\). Their sum is the result
+modulo \(2^{16}-1\), since \(m<2^{16}-1\). Lean proves this
+calculation agrees with the ordinary cell counts.
+
+The declarations \texttt{molluzzo16\_topRow} and
+\texttt{least\_period16} use only the standard principles of
+propositional extensionality, classical choice and quotient
+soundness. The kernel reduces every finite certificate.
+Section~\ref{sec:code} supplies an independent numerical check.
+
+\paragraph{Use of AI.}
+Han Yifan selected the problem and directed the investigation.
+ChatGPT (OpenAI Codex) carried out the certificate search, developed
+the proofs, drafted the article and produced the Lean formalization.
+Separate AI sessions checked the arguments and recomputed the data.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Thesis}
+J.~Chappelon, \emph{Graphes de Steinhaus r\'eguliers et triangles de
+Steinhaus dans les groupes cycliques}, Ph.D. thesis, Universit\'e du
+Littoral C\^ote d'Opale, 2008.
+\href{https://theses.hal.science/tel-00371329}{HAL tel-00371329}.
+\bibitem{Ch17}
+J.~Chappelon, Periodic balanced binary triangles,
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{19} (2017), no.~3, article 13.
+\href{https://doi.org/10.23638/DMTCS-19-3-13}{doi:10.23638/DMTCS-19-3-13}.
+\bibitem{Ch25}
+J.~Chappelon, Balanced Steinhaus triangles, preprint, 2025.
+\href{https://arxiv.org/abs/2508.05159}{arXiv:2508.05159}.
+\bibitem{CE}
+J.~Chappelon and S.~Eliahou, On the problem of Molluzzo for the modulus 4,
+\emph{Integers} \textbf{12} (2012), A18.
+\href{https://arxiv.org/abs/1102.2065}{arXiv:1102.2065}.
+\bibitem{EH}
+S.~Eliahou and D.~Hachez, On a problem of Steinhaus concerning binary
+sequences, \emph{Experiment. Math.} \textbf{13} (2004), 215--229.
+\href{https://doi.org/10.1080/10586458.2004.10504535}{doi:10.1080/10586458.2004.10504535}.
+\bibitem{Harborth}
+H.~Harborth, Solution of Steinhaus's problem with plus and minus signs,
+\emph{J. Combin. Theory Ser. A} \textbf{12} (1972), 253--259.
+\bibitem{Lin}
+H.~Lin, Molluzzo's problem for finite abelian groups,
+preprint, December 14, 2026.
+\href{https://hexagonmath.org/2612.01894v1}{Hexagon 2612.01894v1}.
+\bibitem{Molluzzo}
+J.~C. Molluzzo, Steinhaus graphs, in Y.~Alavi and D.~R. Lick (eds.),
+\emph{Theory and Applications of Graphs}, Lecture Notes in Math.,
+vol.~642, Springer, 1978, 394--402.
+\href{https://doi.org/10.1007/BFb0070396}{doi:10.1007/BFb0070396}.
+\end{thebibliography}
+\endgroup
+\end{document}

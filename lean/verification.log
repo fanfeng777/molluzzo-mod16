@@ -1,0 +1,95 @@
+Rebuilt in a new directory from project sources.
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Counting.lean
+Checking Definition.lean
+Checking Second.lean
+Checking Formula.lean
+Checking Ends.lean
+Checking EndCount.lean
+Checking PrefixRelation.lean
+Checking PeriodLower.lean
+Checking ShortDelay.lean
+Checking Packed.lean
+Checking Checks.lean
+Checking Criterion.lean
+Checking Records.lean
+Checking Molluzzo16.lean
+'molluzzo16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'molluzzo16_topRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'period96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'period192_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reductions.lean
+Checking Results.lean
+'least_period16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'record_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.s15_match' does not depend on any axioms
+Checking Conclusions.lean
+'Explicit16.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.not_strong8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Summation.lean
+'Ends.count_by_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit.lean
+molluzzo16_topRow (n : Nat) (hn : 0 < n) :
+  (∃ u,
+      ∀ (a b : Nat),
+        a < 16 → b < 16 → occ (fun i j x => iteratedSums16 u i j) a n = occ (fun i j x => iteratedSums16 u i j) b n) ↔
+    n % 32 = 0 ∨ n % 32 = 31
+least_period16 (d p : Nat) : Least16 d p ↔ p = if d ≤ 3 then 192 else 96
+'molluzzo16_topRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'least_period16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables16.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tri_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ends.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ends.prefix_split' depends on axioms: [propext, Quot.sound]
+'Representative.plane_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Representative.lifts_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Representative.unique_last' depends on axioms: [propext, Quot.sound]
+'Earlier.mod4_63' depends on axioms: [propext, Quot.sound]
+'Earlier.mod2_96' depends on axioms: [propext, Quot.sound]
+'Earlier.not_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.s15_match' does not depend on any axioms
+'Codes.cert31' depends on axioms: [propext]
+'Codes.cert32' depends on axioms: [propext]
+'Codes.cert63' depends on axioms: [propext]
+'Codes.cert64' depends on axioms: [propext]
+'Codes.cert95' depends on axioms: [propext]
+'Codes.cert96' depends on axioms: [propext]
+'Codes.cert192' depends on axioms: [propext]
+Explicit16.frequency (n : Nat) (hn : 0 < n) (ha : 16 ∣ n * (n + 1) / 2) (a : Nat) (ha' : a < 16) :
+  32 * occ (fun i j x => iteratedSums16 (Explicit16.top n) i j) a n = n * (n + 1)
+'molluzzo16_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit16.unique_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit16.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.not_strong8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit16.beyond_small_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit16.outside_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Representative.by_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ends.count_by_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ends.count_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ends.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables16.total_checks' does not depend on any axioms
+'ShortDelay16.short_dvd' depends on axioms: [propext, Quot.sound]
+'short_lower' depends on axioms: [propext, Quot.sound]
+Rechecking the proof declarations from a fresh Std environment
+Compiler auxiliary excluded from replay: sumFrom._unsafe_rec
+Compiler auxiliary excluded from replay: _private.ShortDelay.0.ShortDelay16.seg._unsafe_rec
+Compiler auxiliary excluded from replay: _private.ShortDelay.0.ShortDelay16.series._unsafe_rec
+Compiler auxiliary excluded from replay: Packed.countTri._unsafe_rec
+Compiler auxiliary excluded from replay: Codes.pack._unsafe_rec
+Compiler auxiliary excluded from replay: Codes.rect._unsafe_rec
+Compiler auxiliary excluded from replay: Packed.advance._unsafe_rec
+Compiler auxiliary excluded from replay: Ends.rows._unsafe_rec
+Compiler auxiliary excluded from replay: Packed.digit._unsafe_rec
+Compiler auxiliary excluded from replay: lineSum._unsafe_rec
+Compiler auxiliary excluded from replay: _private.Definition.0.sumResidues._unsafe_rec
+Compiler auxiliary excluded from replay: Packed.ones._unsafe_rec
+Compiler auxiliary excluded from replay: triSum._unsafe_rec
+Compiler auxiliary excluded from replay: Representative.ways._unsafe_rec
+Compiler auxiliary excluded from replay: iteratedSums16._unsafe_rec
+Replaying 1115 safe declarations, including 908 theorem declarations
+Excluded implementation-only unsafe or partial declarations: 15
+Axioms used by project theorems: #[propext, Quot.sound, Classical.choice]
+Kernel replay and dependency audit passed.
+Elapsed seconds 69.4
+PASS

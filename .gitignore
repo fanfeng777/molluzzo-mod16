@@ -1,0 +1,8 @@
+lean/.build/
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.olean
+*.ilean
